@@ -1,0 +1,316 @@
+{
+  "version": "2.2.0",
+  "summary": {
+    "title": "Scenario 1 \u2013 User Authentication System",
+    "owner": "Syed Ahmad Raza",
+    "description": "Threat model for a simple web application login flow using username/password, session tokens, and HTTPS. No MFA.",
+    "id": 1
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Authentication Flow DFD",
+        "diagramType": "STRIDE",
+        "version": "2.0",
+        "placeholder": "",
+        "thumbnail": "",
+        "cells": [
+          {
+            "id": "tb-public",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 30,
+              "y": 30
+            },
+            "size": {
+              "width": 700,
+              "height": 180
+            },
+            "attrs": {
+              "text": {
+                "text": "Public Internet"
+              }
+            },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Public Internet",
+              "description": "Internet-facing trust zone; User \u2194 Web Server"
+            }
+          },
+          {
+            "id": "tb-internal",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 340,
+              "y": 240
+            },
+            "size": {
+              "width": 420,
+              "height": 200
+            },
+            "attrs": {
+              "text": {
+                "text": "Internal Application Network"
+              }
+            },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Internal Application Network",
+              "description": "Not directly reachable from internet"
+            }
+          },
+          {
+            "id": "user",
+            "shape": "actor",
+            "position": {
+              "x": 80,
+              "y": 90
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "User"
+              }
+            },
+            "data": {
+              "type": "tm.Actor",
+              "name": "User",
+              "description": "Registered user via browser",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "web-server",
+            "shape": "process",
+            "position": {
+              "x": 330,
+              "y": 90
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Web Server"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Web Server",
+              "description": "Handles login, queries DB, manages sessions",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "session-mgr",
+            "shape": "process",
+            "position": {
+              "x": 570,
+              "y": 90
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Session Manager"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Session Manager",
+              "description": "Creates/validates/expires session tokens",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "user-db",
+            "shape": "store",
+            "position": {
+              "x": 470,
+              "y": 270
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "User Database"
+              }
+            },
+            "data": {
+              "type": "tm.Store",
+              "name": "User Database",
+              "description": "Stores usernames and hashed passwords",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": true,
+              "storesCredentials": true,
+              "threats": []
+            }
+          },
+          {
+            "id": "f1",
+            "shape": "flow",
+            "source": {
+              "cell": "user"
+            },
+            "target": {
+              "cell": "web-server"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Login Request (HTTPS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Login Request (HTTPS)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f2",
+            "shape": "flow",
+            "source": {
+              "cell": "web-server"
+            },
+            "target": {
+              "cell": "user-db"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Credential Lookup (SQL/TLS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Credential Lookup (SQL/TLS)",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SQL/TLS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f3",
+            "shape": "flow",
+            "source": {
+              "cell": "web-server"
+            },
+            "target": {
+              "cell": "session-mgr"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Create Session"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Create Session",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "Internal",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f4",
+            "shape": "flow",
+            "source": {
+              "cell": "session-mgr"
+            },
+            "target": {
+              "cell": "user"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Session Token (HTTPS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Session Token (HTTPS)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "version": "2.2.0",
+  "summary": {
+    "title": "Scenario 2 \u2013 Third-Party API Integration",
+    "owner": "Syed Ahmad Raza",
+    "description": "Threat model for an e-commerce platform integrating with a payment gateway and email notification service.",
+    "id": 2
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Payment & Notification Flow DFD",
+        "diagramType": "STRIDE",
+        "version": "2.0",
+        "placeholder": "",
+        "thumbnail": "",
+        "cells": [
+          {
+            "id": "tb-internal",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 30,
+              "y": 30
+            },
+            "size": {
+              "width": 480,
+              "height": 560
+            },
+            "attrs": {
+              "text": {
+                "text": "Internal Platform"
+              }
+            },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Internal Platform",
+              "description": "Frontend, backend, transaction DB"
+            }
+          },
+          {
+            "id": "tb-thirdparty",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 580,
+              "y": 80
+            },
+            "size": {
+              "width": 230,
+              "height": 460
+            },
+            "attrs": {
+              "text": {
+                "text": "Third-Party Services"
+              }
+            },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Third-Party Services",
+              "description": "Payment gateway and email provider; external"
+            }
+          },
+          {
+            "id": "customer",
+            "shape": "actor",
+            "position": {
+              "x": 80,
+              "y": 270
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Customer"
+              }
+            },
+            "data": {
+              "type": "tm.Actor",
+              "name": "Customer",
+              "description": "End user placing orders",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "frontend",
+            "shape": "process",
+            "position": {
+              "x": 310,
+              "y": 100
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Frontend"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Frontend",
+              "description": "Serves product/order pages to customer",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "backend",
+            "shape": "process",
+            "position": {
+              "x": 310,
+              "y": 270
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Backend Server"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Backend Server",
+              "description": "Order processing, API key mgmt",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "tx-db",
+            "shape": "store",
+            "position": {
+              "x": 310,
+              "y": 450
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Transaction DB"
+              }
+            },
+            "data": {
+              "type": "tm.Store",
+              "name": "Transaction DB",
+              "description": "Stores transaction results and order history",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": true,
+              "storesCredentials": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "payment-gw",
+            "shape": "process",
+            "position": {
+              "x": 630,
+              "y": 160
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Payment Gateway"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Payment Gateway",
+              "description": "Third-party REST payment processor",
+              "outOfScope": true,
+              "reasonOutOfScope": "External third-party",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "email-svc",
+            "shape": "process",
+            "position": {
+              "x": 630,
+              "y": 370
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Email Service"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Email Service",
+              "description": "Third-party email delivery provider",
+              "outOfScope": true,
+              "reasonOutOfScope": "External third-party",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f1",
+            "shape": "flow",
+            "source": {
+              "cell": "customer"
+            },
+            "target": {
+              "cell": "frontend"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Browse / Place Order (HTTPS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Browse / Place Order (HTTPS)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f2",
+            "shape": "flow",
+            "source": {
+              "cell": "frontend"
+            },
+            "target": {
+              "cell": "backend"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Order Request (Internal REST)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Order Request (Internal REST)",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f3",
+            "shape": "flow",
+            "source": {
+              "cell": "backend"
+            },
+            "target": {
+              "cell": "payment-gw"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Payment Request (REST + API Key)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Payment Request (REST + API Key)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f4",
+            "shape": "flow",
+            "source": {
+              "cell": "payment-gw"
+            },
+            "target": {
+              "cell": "backend"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Transaction Result (Webhook)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Transaction Result (Webhook)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f5",
+            "shape": "flow",
+            "source": {
+              "cell": "backend"
+            },
+            "target": {
+              "cell": "tx-db"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Store Transaction Result"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Store Transaction Result",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SQL/TLS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f6",
+            "shape": "flow",
+            "source": {
+              "cell": "backend"
+            },
+            "target": {
+              "cell": "email-svc"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Send Confirmation (SMTP/API)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Send Confirmation (SMTP/API)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/SMTP",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f7",
+            "shape": "flow",
+            "source": {
+              "cell": "frontend"
+            },
+            "target": {
+              "cell": "customer"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Display Order Status (HTTPS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Display Order Status (HTTPS)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

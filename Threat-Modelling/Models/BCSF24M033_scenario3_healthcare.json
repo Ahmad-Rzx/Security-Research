@@ -1,0 +1,746 @@
+{
+  "version": "2.2.0",
+  "summary": {
+    "title": "Scenario 3 \u2013 Microservices Healthcare Application",
+    "owner": "Syed Ahmad Raza",
+    "description": "Threat model for a microservices patient management system with Identity, Medical Records, Appointment, Notification services, and API Gateway.",
+    "id": 3
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Healthcare Microservices DFD",
+        "diagramType": "STRIDE",
+        "version": "2.0",
+        "placeholder": "",
+        "thumbnail": "",
+        "cells": [
+          {
+            "id": "tb-dmz",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 20,
+              "y": 160
+            },
+            "size": {
+              "width": 420,
+              "height": 320
+            },
+            "attrs": {
+              "text": {
+                "text": "DMZ \u2013 Public Facing"
+              }
+            },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "DMZ \u2013 Public Facing",
+              "description": "Internet-exposed: Patient Portal + API Gateway"
+            }
+          },
+          {
+            "id": "tb-internal",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 500,
+              "y": 40
+            },
+            "size": {
+              "width": 480,
+              "height": 640
+            },
+            "attrs": {
+              "text": {
+                "text": "Internal Services Network"
+              }
+            },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Internal Services Network",
+              "description": "Backend microservices and databases"
+            }
+          },
+          {
+            "id": "tb-extnotif",
+            "shape": "trust-boundary-box",
+            "position": {
+              "x": 710,
+              "y": 560
+            },
+            "size": {
+              "width": 250,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "External Notification Providers"
+              }
+            },
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "External Notification Providers",
+              "description": "Third-party SMS/email; outside org control"
+            }
+          },
+          {
+            "id": "patient",
+            "shape": "actor",
+            "position": {
+              "x": 60,
+              "y": 290
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Patient"
+              }
+            },
+            "data": {
+              "type": "tm.Actor",
+              "name": "Patient",
+              "description": "External user via browser",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "portal",
+            "shape": "process",
+            "position": {
+              "x": 270,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Patient Portal"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Patient Portal",
+              "description": "Public-facing web frontend",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "api-gw",
+            "shape": "process",
+            "position": {
+              "x": 270,
+              "y": 380
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "API Gateway"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "API Gateway",
+              "description": "Routes all inbound requests to services",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "identity",
+            "shape": "process",
+            "position": {
+              "x": 560,
+              "y": 100
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Identity Service"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Identity Service",
+              "description": "OAuth 2.0 auth; issues/validates JWTs",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "records",
+            "shape": "process",
+            "position": {
+              "x": 560,
+              "y": 270
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Medical Records Service"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Medical Records Service",
+              "description": "Stores/retrieves PHI; verifies JWTs",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "appt",
+            "shape": "process",
+            "position": {
+              "x": 560,
+              "y": 430
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Appointment Service"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Appointment Service",
+              "description": "Manages scheduling; reads patient data",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "notif",
+            "shape": "process",
+            "position": {
+              "x": 560,
+              "y": 580
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Notification Service"
+              }
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Notification Service",
+              "description": "Sends reminders via third-party providers",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "identity-db",
+            "shape": "store",
+            "position": {
+              "x": 760,
+              "y": 100
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Identity DB"
+              }
+            },
+            "data": {
+              "type": "tm.Store",
+              "name": "Identity DB",
+              "description": "User credentials and OAuth tokens",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": true,
+              "storesCredentials": true,
+              "threats": []
+            }
+          },
+          {
+            "id": "records-db",
+            "shape": "store",
+            "position": {
+              "x": 760,
+              "y": 270
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Medical Records DB"
+              }
+            },
+            "data": {
+              "type": "tm.Store",
+              "name": "Medical Records DB",
+              "description": "Protected Health Information (PHI)",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "isEncrypted": true,
+              "storesCredentials": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "notif-prov",
+            "shape": "actor",
+            "position": {
+              "x": 760,
+              "y": 600
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "SMS/Email Provider"
+              }
+            },
+            "data": {
+              "type": "tm.Actor",
+              "name": "SMS/Email Provider",
+              "description": "Third-party notification service (e.g. Twilio)",
+              "outOfScope": true,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f1",
+            "shape": "flow",
+            "source": {
+              "cell": "patient"
+            },
+            "target": {
+              "cell": "portal"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Patient Request (HTTPS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Patient Request (HTTPS)",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f2",
+            "shape": "flow",
+            "source": {
+              "cell": "portal"
+            },
+            "target": {
+              "cell": "api-gw"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "API Call (HTTPS + JWT)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "API Call (HTTPS + JWT)",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f3",
+            "shape": "flow",
+            "source": {
+              "cell": "api-gw"
+            },
+            "target": {
+              "cell": "identity"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Token Validation"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Token Validation",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f4",
+            "shape": "flow",
+            "source": {
+              "cell": "api-gw"
+            },
+            "target": {
+              "cell": "records"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Records Request (JWT)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Records Request (JWT)",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f5",
+            "shape": "flow",
+            "source": {
+              "cell": "api-gw"
+            },
+            "target": {
+              "cell": "appt"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Appointment Request (JWT)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Appointment Request (JWT)",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f6",
+            "shape": "flow",
+            "source": {
+              "cell": "records"
+            },
+            "target": {
+              "cell": "identity"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "JWT Verification"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "JWT Verification",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f7",
+            "shape": "flow",
+            "source": {
+              "cell": "appt"
+            },
+            "target": {
+              "cell": "records"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Patient Data Read"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Patient Data Read",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f8",
+            "shape": "flow",
+            "source": {
+              "cell": "appt"
+            },
+            "target": {
+              "cell": "notif"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Reminder Trigger"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reminder Trigger",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS/REST",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f9",
+            "shape": "flow",
+            "source": {
+              "cell": "notif"
+            },
+            "target": {
+              "cell": "notif-prov"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "SMS/Email Dispatch"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "SMS/Email Dispatch",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS/SMTP",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f10",
+            "shape": "flow",
+            "source": {
+              "cell": "identity"
+            },
+            "target": {
+              "cell": "identity-db"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Credential Lookup (SQL/TLS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Credential Lookup (SQL/TLS)",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SQL/TLS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "id": "f11",
+            "shape": "flow",
+            "source": {
+              "cell": "records"
+            },
+            "target": {
+              "cell": "records-db"
+            },
+            "attrs": {
+              "line": {
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Read/Write PHI (SQL/TLS)"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Read/Write PHI (SQL/TLS)",
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SQL/TLS",
+              "isBidirectional": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

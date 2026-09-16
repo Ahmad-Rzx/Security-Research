@@ -321,8 +321,8 @@ The Codeforces profile page opened in the default browser — demonstrating that
 | Script | Description |
 |---|---|
 | `FindOffset.py` | Cyclic pattern offset finder — input the 4 bytes EIP was overwritten with, outputs the exact offset |
-| `BCSF24M033_Payload.py` | Full exploit script — calc.exe payload with NOP sled (Phase 8) |
-| `BCSF24M033_URLPayload.py` | Extended exploit — arbitrary URL via XOR-encoded WinExec shellcode (Extension) |
+| `Payload.py` | Full exploit script — calc.exe payload with NOP sled (Phase 8) |
+| `URLPayload.py` | Extended exploit — arbitrary URL via XOR-encoded WinExec shellcode (Extension) |
 
 ---
 
